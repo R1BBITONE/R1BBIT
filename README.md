@@ -1,4 +1,5 @@
-# R1BBIT
+#R1BBIT 
+#R1BASIC
 R1BBIT is the easy way for kids and beginners to control real hardware
 
 R1BBIT Boards – Detailed Overview
@@ -84,49 +85,6 @@ Widgets and graphs
 Firmware updates
 
 Remote notifications
-
-All boards include ESD and over-voltage protection
-
-Board Differences
-🟣 R1BBIT ONE (Flagship)
-
-Most powerful and universal board:
-
-SPI display interface (including capacitive touch via I²C)
-
-4 high-voltage relays (up to 250V AC / 10A)
-
-USB-PD module for adjustable output voltages
-
-External power input: +8V to +50V DC
-
-Direct support for up to 4 servo motors (9g)
-
-RS-485 interface
-
-11 OUT pins + 8 ADC inputs
-
-2 DAC outputs
-
-🔵 R1BBIT MINI (Mid-range)
-
-SPI display support with touch
-
-2 high-voltage relays (250V / 10A)
-
-External power: +8V to +50V DC
-
-11 OUT pins + 6 ADC inputs
-
-🟢 R1BBIT NANO (Compact Universal)
-
-SPI display support with touch
-
-6 OUT pins + 6 ADC inputs
-
-🟡 R1BBIT PICO (Entry Level)
-
-Includes only the base functionality described in the common features section.
 
 The R1BBIT Ecosystem
 
