@@ -1,0 +1,60 @@
+CONFIG
+FLASH_SIZE 8
+PSRAM_SIZE 8
+PSRAM_TYPE OCTAL
+    I2C_SDA           40       // -> SIOD on camera module
+    I2C_SCL           39       // -> SIOC
+    CAMERA_DRIVER     OV2640
+    CAMERA_BUS        DVP
+    CAMERA_SCCB       0
+    CAMERA_XCLK       10
+    CAMERA_XCLK_FREQ  20000000
+    CAMERA_PCLK       13
+    CAMERA_VSYNC      38
+    CAMERA_HREF       47
+    CAMERA_D0         15
+    CAMERA_D1         17
+    CAMERA_D2         18
+    CAMERA_D3         16
+    CAMERA_D4         14
+    CAMERA_D5         12
+    CAMERA_D6         11
+    CAMERA_D7         48
+    CAMERA_PWDN       -1
+    CAMERA_RESET      -1
+
+    AUDIO_IN     PDM
+    CODEC_MIC_GAIN     2
+    I2S_BCLK     42
+    I2S_DIN      41
+    I2S_FREQ     8000
+
+    SD_BUS            SDMMC
+    SDMMC_WIDTH       1
+    SDMMC_CLK         7
+    SDMMC_CMD         9
+    SDMMC_D0          8
+END_CONFIG
+
+// Variable I — counter sent to the server
+VAR I
+I = 0
+
+// Initialize camera and start video stream
+CAM_INIT
+CAM_RESOLUTION(640, 480, 30)
+CAM_SETTING("saturation", 2)
+CAM_SETTING("brightness", -1)
+CAM_SETTING("contrast", 1)
+CAM_SETTING("vflip", 1)
+CAM_SETTING("sharpness", 2)
+START_VIDEO_ROOM("test4", 20, 1)
+
+// Start background publishing of variable I to the server (once per second)
+VARS_PUBLISH(I)
+
+// Increment timer: every 5 minutes (300000 ms) increase I by 1
+WHILE 1
+    PAUSE 300000
+    I = I + 1
+WEND
