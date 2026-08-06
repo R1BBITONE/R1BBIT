@@ -1,105 +1,255 @@
 #R1BBIT 
 #R1BASIC
-R1BBIT is the easy way for kids and beginners to control real hardware
+# R1BBIT – The Easy Way to Program ESP32 Hardware
 
-R1BBIT Boards – Detailed Overview
-Common Features (All Boards)
+R1BBIT is an embedded development platform that makes programming **ESP32-P4, ESP32-S3, ESP32-C6, and ESP32-C3 devices simple for beginners, students, makers, and professionals.
 
-All R1BBIT boards can:
+Instead of spending hours configuring displays, sensors, audio codecs, communication interfaces, and libraries, developers can start building real projects in minutes.
 
-Work via USB Type-C with Windows and macOS computers through the Google Chrome browser, and also connect directly to a smartphone with full access through the mobile app. The smartphone powers the device during this connection.
+At the heart of R1BBIT is **R1 BASIC** — a modern BASIC-inspired programming language with a built-in interpreter. Programs run instantly without compiling or flashing firmware, making development significantly faster and easier.
 
-Include a built-in programming language similar to BASIC, combining the power of a full modern language, complete mathematical functionality, and extremely simple syntax. It is easy for beginners and children to understand.
+---
 
-Feature a UART port for connecting an ESP32 module, enabling access to our cloud service: https://cloud.r1bbit.com/
-. Internet connectivity allows full remote control from anywhere in the world via the R1BBIT mobile app or cloud platform.
+# Supported Platforms
 
-Support Bluetooth modules via UART for local smartphone control without cloud services.
+R1BBIT currently supports four ESP32 families:
 
-Work with the R1BBIT mobile app via direct USB connection.
+* ESP32-P4
+* ESP32-S3
+* ESP32-C6
+* ESP32-C3
 
-Be powered through USB Type-C.
+The same programming language, mobile application, cloud platform, and development workflow are available across all supported boards.
 
-Exchange variable values between devices over Wi-Fi, enabling coordinated operation within a unified ecosystem.
+---
 
-Provide multiple +3.3V and +5V power outputs.
+# Why R1BBIT?
 
-Include OUT pins for controlling external devices according to user program logic.
+Traditional embedded development requires configuring SDKs, libraries, drivers, displays, sensors, communication protocols, and toolchains before writing the first line of application code.
 
-Support PWM outputs with user-selectable frequencies.
+R1BBIT removes most of that complexity.
 
-Include an I²C interface for displays and sensors.
+With ready-made hardware configurations and high-level commands, developers can focus on building applications instead of configuring hardware.
 
-Provide ADC inputs for analog signal processing and voltage measurements.
+Typical tasks that normally require dozens or even hundreds of lines of code can often be completed with only a few R1 BASIC commands.
 
-Support 1-Wire sensors such as DHT20/21, up to 8 DS18B20 temperature sensors, air quality sensors, and more.
+---
 
-Include non-volatile flash memory to store up to 30 variables that remain available after power restoration (useful for calibration data, access codes, etc.).
+# Core Features
 
-Feature Autostart, automatically running programs when power is restored.
+## Simple Programming Language
 
-Use a protected internal code interpreter — user errors cannot damage hardware, freeze the system, or cause communication loss. Programs can be stopped, corrected, and restarted within seconds.
+* Built-in BASIC-style interpreter
+* No compilation required
+* Modern mathematical functions
+* Easy syntax for beginners
+* Suitable for education and rapid prototyping
+* Protected runtime environment
 
-R1BBIT Mobile App
+---
 
-A full native application providing:
+## Ready-to-Use Hardware Configurations
 
-Light and Dark themes
+R1BBIT includes ready-made configurations for many popular ESP32 development boards.
 
-Code editor with syntax highlighting and built-in command reference
+Hardware initialization is often reduced to selecting the board configuration.
 
-Ability to save, load, and use built-in example programs
+Supported peripherals include:
 
-Terminal window for live data output
+* TFT Displays
+* Touch Screens
+* Audio Codecs
+* SD Cards
+* Relays
+* Sensors
+* I²C Devices
+* SPI Devices
+* UART Devices
+* PWM Outputs
+* ADC Inputs
+* DAC Outputs
+* OneWire Sensors
 
-Full language reference documentation
+More than **100 hardware devices** can be initialized using simple commands.
 
-Widget panel (8+ widget types) for displaying and sending variable values
+---
 
-Graph widget for time-based data visualization (15 minutes to several weeks)
+## Built-in Interfaces
 
-Firmware update capability for connected boards
+All supported boards provide access to:
 
-ESP32 Wi-Fi configuration
+* USB Type-C
+* UART
+* SPI
+* I²C
+* OneWire
+* PWM
+* ADC
+* DAC (where available)
+* Wi-Fi
+* Bluetooth (through supported modules)
 
-Push notifications triggered directly from user code
+---
 
-Available in 5 languages (EN, ES, FR, DE, RU)
+# R1BBIT Mobile App
 
-Connection via USB-C, Bluetooth, Wi-Fi Direct, and Cloud over Internet
+The native Android application provides complete device management.
 
-Cloud Platform
+Features include:
 
-Provides the same core tools as the mobile app:
+* Code editor
+* Syntax highlighting
+* Built-in documentation
+* Example projects
+* Terminal
+* Firmware updates
+* Variable widgets
+* Graph widgets
+* Push notifications
+* Wi-Fi configuration
+* USB connection
+* Bluetooth connection
+* Wi-Fi Direct
+* Cloud connection
 
-Light/Dark themes
+Supported languages:
 
-Cloud code editor
+* English
+* Spanish
+* French
+* German
+* Russian
 
-Terminal
+An iOS version is also planned.
 
-Documentation window
+---
 
-Widgets and graphs
+# Cloud Platform
 
-Firmware updates
+The R1BBIT Cloud extends local development with remote access.
 
-Remote notifications
+Features include:
 
-The R1BBIT Ecosystem
+* Online code editor
+* Documentation
+* Terminal
+* Widgets
+* Graphs
+* Device management
+* Firmware updates
+* Remote notifications
+* Secure remote access
 
-The core value of the project is the R1BBIT Ecosystem, which includes:
+Cloud Portal:
 
-Mobile App
+https://cloud.r1bbit.com
 
-Cloud Platform
+---
 
-4 programmable boards
+# Device Communication
 
-Support for 100+ devices initialized with a single command
+Internet-connected R1BBIT devices can exchange variables through the cloud.
 
-Boards can control almost any hardware with wired external control: motors, gates, stepper motors with precise positioning, automation systems, and more.
+This allows developers to build distributed automation systems such as:
 
-All internet-connected boards can exchange data with each other. For example, temperature readings from multiple locations can be processed in scripts, displayed, logged for months or years, or used to trigger notifications and reports (hourly, daily, weekly averages, etc.).
+* Smart Home
+* Weather Stations
+* Remote Monitoring
+* Industrial Automation
+* IoT Networks
+* Data Logging
+* Alarm Systems
+* Remote Controllers
 
-Millions of automation scenarios are possible.
+Devices can collect data, process it, exchange variables, generate reports, and trigger notifications automatically.
+
+---
+
+# Non-Volatile Storage
+
+Each board includes internal Flash storage for persistent variables.
+
+Applications can safely store:
+
+* Calibration values
+* Configuration
+* Passwords
+* Counters
+* User settings
+
+Variables remain available after power loss.
+
+---
+
+# Safe Runtime
+
+Unlike traditional firmware development, R1BBIT uses a protected interpreter.
+
+User programs cannot:
+
+* brick the device
+* corrupt firmware
+* lose communication
+* permanently freeze the system
+
+Programs can be stopped, edited, and restarted within seconds.
+
+---
+
+# Autostart
+
+Applications automatically start after power is restored, making R1BBIT suitable for unattended and industrial deployments.
+
+---
+
+# Typical Applications
+
+Using R1BBIT you can quickly build:
+
+* Home Automation
+* Robotics
+* IoT Devices
+* Internet Radio
+* Audio Players
+* Video Players
+* Touchscreen Interfaces
+* Sensor Networks
+* Data Loggers
+* Industrial Controllers
+* Smart Displays
+* Voice-Controlled Devices
+* AI-assisted Projects
+* Educational Projects
+* Rapid Prototypes
+
+---
+
+# The R1BBIT Ecosystem
+
+R1BBIT is more than a programming language.
+
+It is a complete ecosystem consisting of:
+
+* R1BASIC programming language
+* Four ESP32 platform families
+* Mobile application
+* Cloud platform
+* Ready-made hardware configurations
+* Documentation
+* Example projects
+* Widgets
+* Remote monitoring
+* OTA firmware updates
+* Community support
+
+Everything is designed to help developers spend less time configuring hardware and more time creating real products.
+
+---
+
+# Our Mission
+
+Our mission is simple:
+
+Make embedded development accessible to everyone.
+
+Whether you're a beginner writing your first program or an experienced developer building complex IoT systems, R1BBIT helps you create working hardware faster, with less code and far less complexity.
