@@ -1,0 +1,284 @@
+# ESP32-P4 Smart Display Demo (ST7703 + GT911 + ES8311)
+
+This example demonstrates how easy it is to build a modern IoT dashboard with **R1BBIT**.
+
+In just a few lines of code, the device:
+
+* Initializes a **720×720 MIPI-DSI display**
+* Enables the **GT911 capacitive touch controller**
+* Configures the **ES8311 audio codec**
+* Connects to the Internet
+* Downloads live cryptocurrency prices
+* Displays live information on screen
+* Plays Internet radio
+* Shows the current song title
+* Controls audio volume using a touchscreen slider
+
+The example highlights one of the main advantages of **R1BBIT**—complex hardware initialization is reduced to a simple configuration block, allowing developers to focus on application logic instead of low-level drivers.
+
+---
+
+# Hardware Used
+
+This example is designed for an **ESP32-P4** board featuring:
+
+* 720 × 720 ST7703 MIPI-DSI LCD
+* GT911 Capacitive Touch Controller
+* ES8311 Audio Codec
+* SDMMC Interface
+* Wi-Fi Internet Connection
+
+---
+
+# Features
+
+✔ 720×720 Touch Display
+
+✔ Touchscreen User Interface
+
+✔ Internet Radio Streaming
+
+✔ Live Cryptocurrency Prices
+
+✔ Audio Volume Control
+
+✔ Automatic Song Title Detection
+
+✔ JSON Parsing
+
+✔ HTTPS REST API Requests
+
+✔ Modern Widget-Based GUI
+
+---
+
+# Display Layout
+
+The application creates a simple dashboard containing:
+
+* Project title
+* Bitcoin price (BTC/USD)
+* Ethereum price (ETH/USD)
+* Ethereum price in EUR
+* Current radio track title
+* PLAY button
+* STOP button
+* Volume slider
+
+Everything is updated automatically while the application is running.
+
+---
+
+# Display Configuration
+
+```basic
+CONFIG
+
+    // --------------------------------------------------
+    // Display Configuration
+    // 720×720 ST7703 MIPI-DSI LCD
+    // --------------------------------------------------
+
+    DISPLAY_DRIVER ST7703
+    DISPLAY_BUS DSI
+    DISPLAY_W 720
+    DISPLAY_H 720
+    DISPLAY_RST 27
+    DISPLAY_BL 26
+
+    // --------------------------------------------------
+    // I2C Bus
+    // Shared by Touch Controller and Audio Codec
+    // --------------------------------------------------
+
+    I2C0_SDA 7
+    I2C0_SCL 8
+    I2C0_FREQ 400000
+
+    // --------------------------------------------------
+    // Capacitive Touch Controller
+    // --------------------------------------------------
+
+    TOUCH_DRIVER GT911
+    TOUCH_I2C 0
+    TOUCH_RST 46
+    TOUCH_ADDR 0x5D
+
+    // --------------------------------------------------
+    // Audio Codec
+    // --------------------------------------------------
+
+    CODEC ES8311
+    CODEC_ADDR 0x18
+    CODEC_I2C 0
+    CODEC_I2S 0
+    CODEC_PA_PIN 53
+    CODEC_PA_ACTIVE_LOW 0
+
+    // --------------------------------------------------
+    // I2S Audio Interface
+    // --------------------------------------------------
+
+    I2S_MCLK 13
+    I2S_BCLK 12
+    I2S_WS 10
+    I2S_DOUT 9
+    I2S_DIN 11
+
+    AUDIO_OUT CODEC
+    AUDIO_IN CODEC
+
+    // --------------------------------------------------
+    // SDMMC Interface
+    // --------------------------------------------------
+
+    SDMMC_WIDTH 4
+    SDMMC_CLK 43
+    SDMMC_CMD 44
+    SDMMC_D0 39
+    SDMMC_D1 40
+    SDMMC_D2 41
+    SDMMC_D3 42
+
+END_CONFIG
+```
+
+---
+
+# User Interface
+
+The screen is built entirely with **R1BBIT Widgets**.
+
+Widgets used:
+
+* Label
+* Button
+* Slider
+
+Each widget receives a unique ID and can later be updated without redrawing the screen.
+
+Example:
+
+```basic
+DISPLAY_WIDGET(2,"label",50,100,620,40,"BTC: Loading...",40,0xFFAAFF)
+```
+
+Later the text is updated using:
+
+```basic
+UI_TEXT(2, BTC$)
+```
+
+No manual graphics rendering is required.
+
+---
+
+# Internet API
+
+The application downloads live cryptocurrency prices using HTTPS.
+
+Bitcoin:
+
+```
+https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd
+```
+
+Ethereum:
+
+```
+https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd
+```
+
+R1BBIT automatically performs background HTTP requests every 60 seconds.
+
+```basic
+HTTP_GET(...)
+```
+
+The returned JSON is parsed with a single command:
+
+```basic
+JSON_GET(...)
+```
+
+No external JSON library is required.
+
+---
+
+# Internet Radio
+
+The PLAY button starts an Internet radio stream.
+
+```basic
+PLAY_AUDIO(...)
+```
+
+The STOP button immediately stops playback.
+
+```basic
+STOP_AUDIO
+```
+
+The current song title is automatically read from the stream metadata.
+
+```basic
+AUDIO_TITLE(...)
+```
+
+---
+
+# Volume Control
+
+The slider directly controls the audio output.
+
+```basic
+AUDIO_VOLUME(...)
+```
+
+Every slider movement immediately updates the hardware volume.
+
+---
+
+# Main Loop
+
+The application refreshes the dashboard every 5 seconds.
+
+Each cycle:
+
+* Reads latest JSON values
+* Updates widgets
+* Reads current song title
+* Refreshes screen information
+
+The code remains extremely small because all networking, JSON parsing, GUI rendering and audio streaming are handled internally by the R1BBIT firmware.
+
+---
+
+# What This Example Demonstrates
+
+This demo combines several advanced embedded technologies in a single project:
+
+* MIPI-DSI Graphics
+* Touchscreen UI
+* HTTPS Networking
+* REST API Communication
+* JSON Parsing
+* Internet Audio Streaming
+* Audio Metadata
+* GUI Widgets
+* Event Handling
+* Audio Control
+
+Normally, implementing all these features in native ESP-IDF or Arduino requires thousands of lines of code and multiple third-party libraries.
+
+With **R1BBIT**, the same functionality can be achieved using only a small, easy-to-read BASIC program.
+
+---
+
+# Learn More
+
+Visit the R1BBIT Cloud Platform:
+
+**https://cloud.r1bbit.com**
+
+More examples, documentation, board configurations, and tutorials are available on the official R1BBIT website.
